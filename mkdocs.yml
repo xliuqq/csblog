@@ -391,6 +391,10 @@ nav:
       - 29.持久数据的可靠性: courses/os_lab/29_available_durable_data.md
       - 30.课程总结: courses/os_lab/30_summarize.md
 
+  - AI Agent:
+    - Harness 工程: agent/harness_engineering.md
+    - MCP: agent/mcp.md
+    - PI Agent: agent/pi.md
   - 论文:
     - Paper阅读概要: paper/how_to_read_a_paper.md
     - go并发bugs: paper/go_concurrency_bugs.md

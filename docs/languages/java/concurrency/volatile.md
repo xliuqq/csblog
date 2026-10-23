@@ -65,5 +65,3 @@ public class Singleton {
 我们假设有两个线程A、B，A执行getIntance到指令2时，线程切换到线程B，线程B看到instance已经不为空，认为可用了。
 
 但这时还没有进行对象的初始化，这时使用instance，就可能出现问题。
-
- ![img](pics/volatile_sample.png)

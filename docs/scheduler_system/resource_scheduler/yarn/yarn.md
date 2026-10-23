@@ -213,8 +213,6 @@ Hadoop RPC中采用**SASL**（Simple Authentication and Security Layer，简单�
 
 只使用Kerberos实现认证机制，但会有一定问题，尤其是应用在像Hadoop这样的分布式系统中。想像一下，对于每个MapReduce任务，如果所有的任务都需要使用TGT (Ticket Granting Ticket)通过Kerberos来进行认证，KDC（Kerberos Key Distribution Center）将很快成为系统瓶颈。
 
-![Simplified Diagram Showing The Authentication Scaling Problem in Hadoop](../../../../../blog_md/docs/hadoop/pics\hadoop_kerberos_p.png)
-
 Delegation Tokens作为Kerberos的一个补充，实现了一种轻量级的认证机制。Kerberos是三方认证协议，而Delegation Tokens只涉及到两方。
 
 Delegation Tokens的认证过程如下：

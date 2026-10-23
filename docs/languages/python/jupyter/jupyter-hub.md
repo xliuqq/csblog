@@ -35,7 +35,7 @@ c.LocalAuthenticator.create_system_users = True
 
 ## 安装
 
-[Install JupyterHub and JupyterLab from the ground up]([https://jupyterhub.readthedocs.io/en/stable/installation-guide-hard.html#install-jupyterhub-and-jupyterlab-from-the-ground-up)
+[Install JupyterHub and JupyterLab from the ground up](https://jupyterhub.readthedocs.io/en/stable/installation-guide-hard.html#install-jupyterhub-and-jupyterlab-from-the-ground-up)
 
 
 

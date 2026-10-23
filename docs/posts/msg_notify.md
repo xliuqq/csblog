@@ -159,7 +159,7 @@ https://mp.weixin.qq.com/s/U-fUGr9i1MVa4PoVyiDFCg
 
 - When using STOMP over WebSocket and SockJS, if the STOMP client and server negotiate heartbeats to be exchanged, the SockJS heartbeats are disabled.
 
-### [STOMP](../data_system/messagequeue/STOMP.md)
+### STOMP
 
 使用 STOMP（定义Websocket的数据格式），消息的订阅和发送。
 

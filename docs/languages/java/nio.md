@@ -147,11 +147,11 @@ Selector 会不断地轮询注册在其上的 Channel，如果某个 Channel 上
 
 ## Netty中零拷贝
 
-Zero拷贝的细节，见[该文档](../../cs/linux/zero_copy.md)。
+Zero拷贝的细节，见[该文档](../../linux/zero_copy.md)。
 
 ### 避免数据流经用户空间
 
-即[OS中的零拷贝]([该文档](../../os/IO.md#Linux OS的零拷贝（发送文件为例）))：
+即[OS中的零拷贝](../../linux/zero_copy.md)：
 
 - Netty的文件传输调用**FileRegion包装的transferTo**方法，可以直接将[文件缓冲区](https://www.zhihu.com/search?q=文件缓冲区&search_source=Entity&hybrid_search_source=Entity&hybrid_search_extra={"sourceType"%3A"article"%2C"sourceId"%3A76059333})的数据发送到目标Channel，避免通过循环write方式导致的内存拷贝问题，FileRegion底层调用**NIO FileChannel**的transferTo函数；
 

@@ -338,8 +338,8 @@ spec:
 
 ### 三方调度器
 
-[Volcano](../../scheduler_system/volcano.md)：基于 [kube-batch](https://github.com/kubernetes-sigs/kube-batch/blob/master/doc/usage/tutorial.md)
+[Volcano](../../scheduler_system/resource_scheduler/volcano.md)：基于 [kube-batch](https://github.com/kubernetes-sigs/kube-batch/blob/master/doc/usage/tutorial.md)
 
-[kueue](../../scheduler_system/kueue.md)：kubernetes 官方维护的队列系统
+[kueue](../../scheduler_system/resource_scheduler/kueue.md)：kubernetes 官方维护的队列系统
 
-[Yunikorn](../../scheduler_system/apache_yunikorn.md)：Apache Yunikorn
+[Yunikorn](https://yunikorn.apache.org/)：Apache Yunikorn（TODO: 待补充文档）

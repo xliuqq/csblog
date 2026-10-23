@@ -120,7 +120,7 @@
 
 ### 单机[Caffine库](https://github.com/ben-manes/caffeine)
 
-> [`W-TinyLFU` 算法](../../code_guide/algs/w_tinylfu.md) 回收策略，提供了一个**近乎最佳的命中率**
+> [`W-TinyLFU` 算法](../../code_guide/algs/cache.md) 回收策略，提供了一个**近乎最佳的命中率**
 
 - 支持基于容量回收、定时回收和基于引用回收方式；
 - 定时回收支持按照写入时间或者按照访问时间回收；
@@ -134,8 +134,6 @@
 
 - 支持多种数据结构；
 - 不同Key设置不同的过期时间；
-
-更多见 [redis 简介和用法](../../data_system/cache_system/redis.md)
 
 
 
