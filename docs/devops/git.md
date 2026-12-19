@@ -1,5 +1,9 @@
 # Git（源码管理标准）
 
+> Commit 的身份与它的具体内容和元数据相联系。父提交一变，commit 的内容就变。
+>
+>  [Jujutsu](https://www.jj-vcs.dev/latest/) 用 change ID 追踪一项持续演化的改动，同时保留 commit ID 标识具体版本。重写时 commit ID 会改变，而 change ID 通常保持不变。
+
 ## 源码控制分支模型
 
 ### TrunkBased 分支模型
@@ -61,7 +65,7 @@ git push origin --delete tag <tagname>  #删除远端的tag
 
 ### cherry-pick
 
-将 A 分支的特定 commit 形成一个新的提交（hash会变）引入到 B 分支上。
+将 A 分支的特定 commit 形成一个**新的提交（hash会变）**引入到 B 分支上。
 
 ```bash
 # 当前处于分支 B 上

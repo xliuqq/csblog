@@ -2,4 +2,5 @@
 .venv
 site/
 .workbuddy/
+.zcode/
 .Trash-*/
