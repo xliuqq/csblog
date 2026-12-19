@@ -3,4 +3,6 @@
 site/
 .workbuddy/
 .zcode/
+blog_md_migration_plan.md
+blog_md_skipped_stubs.md
 .Trash-*/

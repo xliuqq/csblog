@@ -88,7 +88,7 @@ nav:
       - 安全机制: cloud/k8s/k8s_security.md
       - 资源调度:
         - 调度策略: cloud/k8s/scheduler.md
-        - 调度策略: cloud/k8s/scheduler_plugin.md
+        - 调度插件: cloud/k8s/scheduler_plugin.md
       - CRD:
         - 概述: cloud/k8s/crd_index.md
         - kubebuilder: cloud/k8s/crd_kubebuilder.md
@@ -307,7 +307,6 @@ nav:
     - 分布式ID生成: web/backend/id_generator.md
     - 认证与授权:
       - 总览: web/authentication.md
-      - 认证: web/authentication.md
       - 授权(RBAC): web/authorization.md
       - 安全: web/security.md
     - 状态机: web/backend/statemachine.md
@@ -324,11 +323,7 @@ nav:
   - 数据系统:
     - 概述: data_system/README.md
     - 对象存储与文件存储对比: data_system/object_file_compare.md
-    - SQL 系统:
-      - Apache Calcite: data_system/sql_system.md
-      - 数据字典: data_system/sql_system.md
-      - 位图索引: data_system/sql_system.md
-      - 数据仓库: data_system/sql_system.md
+    - SQL 系统: data_system/sql_system.md
   - 调度系统:
     - 概述: scheduler_system/README.md
     - 工作流调度:
@@ -348,6 +343,13 @@ nav:
         - 节点标签属性: scheduler_system/resource_scheduler/yarn/node_label_attributes.md
         - Cgroup: scheduler_system/resource_scheduler/yarn/cgroup.md
         - 应用编写: scheduler_system/resource_scheduler/yarn/write_applications.md
+  - 分布式共识:
+    - distributed_consensus/README.md
+    - Raft 论文笔记: distributed_consensus/raft_paper.md
+    - 一致性模型: distributed_consensus/consistency.md
+    - Lamport 时间戳: distributed_consensus/lamport_timestamp.md
+    - 分布式 ID 生成: distributed_consensus/distributed_id_generator.md
+    - Apache Ratis: distributed_consensus/apache_ratis.md
   - CS基础:
     - 基础: cs/cs_basic.md
     - 操作系统: cs/cs_os.md
