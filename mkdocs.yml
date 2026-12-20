@@ -324,6 +324,66 @@ nav:
     - 概述: data_system/README.md
     - 对象存储与文件存储对比: data_system/object_file_compare.md
     - SQL 系统: data_system/sql_system.md
+    - 数据湖:
+      - 三湖对比: data_system/data_lake/compare.md
+      - Apache Hudi:
+        - 原理: data_system/data_lake/apache_hudi/hudi.md
+        - 压缩(Compaction): data_system/data_lake/apache_hudi/compaction.md
+        - 聚簇(Clustering): data_system/data_lake/apache_hudi/clustering.md
+        - 快照清理(Clean): data_system/data_lake/apache_hudi/clean.md
+        - 索引机制: data_system/data_lake/apache_hudi/index.md
+        - 并发写: data_system/data_lake/apache_hudi/concurrency_write.md
+        - 小文件合并: data_system/data_lake/apache_hudi/small_files_merge.md
+        - 主键与分区: data_system/data_lake/apache_hudi/key_partition.md
+        - Catalog: data_system/data_lake/apache_hudi/catalog.md
+        - 批量写入(Bulk Insert): data_system/data_lake/apache_hudi/bulk_insert.md
+        - 配置: data_system/data_lake/apache_hudi/conf.md
+        - Spark 使用: data_system/data_lake/apache_hudi/spark.md
+        - 使用: data_system/data_lake/apache_hudi/usage.md
+        - 版本: data_system/data_lake/apache_hudi/versions.md
+        - 参考资料: data_system/data_lake/apache_hudi/references.md
+      - Apache Iceberg:
+        - 原理: data_system/data_lake/apache_iceberg/iceberg.md
+        - Table Spec 规范精读: data_system/data_lake/apache_iceberg/table_spec.md
+        - 时间旅行(Time Travel): data_system/data_lake/apache_iceberg/time_travel.md
+        - 配置: data_system/data_lake/apache_iceberg/configuration.md
+      - Delta Lake:
+        - 原理: data_system/data_lake/deltalake/deltalake.md
+        - 论文精读: data_system/data_lake/deltalake/paper_delta_lake.md
+    - 数据组织与格式:
+      - 格式概览: data_system/data_organize/data_format/README.md
+      - 编码: data_system/data_organize/data_format/encoding.md
+      - HDF5: data_system/data_organize/data_format/hdf5.md
+      - Parquet:
+        - 原理: data_system/data_organize/data_format/parquet/parquet.md
+        - 列索引: data_system/data_organize/data_format/parquet/columnindex.md
+        - 编码: data_system/data_organize/data_format/parquet/encoding.md
+        - 数据类型: data_system/data_organize/data_format/parquet/datatypes.md
+        - 配置: data_system/data_organize/data_format/parquet/conf.md
+        - 工具: data_system/data_organize/data_format/parquet/tools.md
+        - 使用: data_system/data_organize/data_format/parquet/usage.md
+      - ORC:
+        - 原理: data_system/data_organize/data_format/orc/orc.md
+        - ACID: data_system/data_organize/data_format/orc/acid.md
+        - 数据类型: data_system/data_organize/data_format/orc/datatypes.md
+        - 配置: data_system/data_organize/data_format/orc/conf.md
+        - 工具: data_system/data_organize/data_format/orc/tool.md
+        - 使用: data_system/data_organize/data_format/orc/usage.md
+      - Arrow:
+        - 原理: data_system/data_organize/data_format/arrow/arrow.md
+        - PyArrow: data_system/data_organize/data_format/arrow/pyarrow.md
+      - CarbonData:
+        - 原理: data_system/data_organize/data_format/carbondata/carbondata.md
+        - DataMap: data_system/data_organize/data_format/carbondata/datamaps.md
+        - DDL: data_system/data_organize/data_format/carbondata/ddl.md
+        - DML: data_system/data_organize/data_format/carbondata/dml.md
+        - 分布式索引服务: data_system/data_organize/data_format/carbondata/distributed_index_server.md
+        - 使用: data_system/data_organize/data_format/carbondata/usage.md
+      - Protobuf 序列化:
+        - 编码原理: data_system/data_organize/data_ser_deser/protobuf/encode.md
+        - gRPC: data_system/data_organize/data_ser_deser/protobuf/grpc.md
+        - Java 使用: data_system/data_organize/data_ser_deser/protobuf/java.md
+        - 语言指南: data_system/data_organize/data_ser_deser/protobuf/lan_guide.md
   - 调度系统:
     - 概述: scheduler_system/README.md
     - 工作流调度:

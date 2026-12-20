@@ -43,7 +43,7 @@ Lamport Timestamp 是一种衡量时间和因果关系的方法，算法的实�
 - 当机器发送信息（message）给另一台机器，它会附带上自己的时间戳，如 **<messgae, timestamp>** 。
 - 当机器接受到一条 message，它会将本机的 timestamp 和 message 的 timestamp 进行对比，选取大的 timestamp 并 +1。
 
-<img src="pics/5617986-8b1e4c7688f2d258.webp" alt="img" style="zoom:67%;" />
+<img src="pics/lamport_clock_rules.webp" alt="img" style="zoom:67%;" />
 
 **如果a发生在b之前(happened before)，记作 a -> b，则有C(a) < C(b)**。
 
@@ -63,7 +63,7 @@ Lamport时间戳帮助我们得到事件顺序关系，但还有一种顺序关�
 
 如下图所示，你其实无法单纯的通过 logic clock 比较来判断 Process 1 中的事件 3 和 Process 2 中的事件 8 是否有关系。
 
-<img src="pics/5617986-0e930783400018bd.webp" alt="img" style="zoom:67%;" />
+<img src="pics/lamport_concurrent_events.webp" alt="img" style="zoom:67%;" />
 
 如果事件 3 执行时间延迟几秒，这不会影响到事件 8。所以两个事件互不干涉，为了判断两个事件是否为这种情况，我们引入了 Vector Clock（向量逻辑时间）。
 
@@ -78,11 +78,11 @@ Vector Clock 是通过向量（数组）包含了一组 Logic Clock，里面每�
 
 如下图所示：
 
-![img](https:////upload-images.jianshu.io/upload_images/5617986-87370351d824f6f5.jpg!slim?imageMogr2/auto-orient/strip|imageView2/2/w/801/format/webp)
+![Vector Clock 工作示例](pics/vector_clock_example.webp)
 
 2020-05-01-8ndGfw
 
-由此我们也可以知道，如果 ![A\rightarrow B](https://math.jianshu.com/math?formula=A%5Crightarrow%20B) ，那么 ![A](pics/math-1646291937856.svg) 的 Vector Clock 中的每一个元素都会小于 ![B](pics/math.svg) 中的每一个元素。
+由此我们也可以知道，如果 $A\rightarrow B$ ，那么 $A$ 的 Vector Clock 中的每一个元素都会小于 $B$ 中的每一个元素。
 
 **判断两个事件是否并行或独立**
 
@@ -102,19 +102,19 @@ Vector Clock 是通过向量（数组）包含了一组 Logic Clock，里面每�
 
 但是，如果消息不是有序的，消息之间会‘超车‘（overtaking），那么问题就来了，看下图：
 
-![img](https:////upload-images.jianshu.io/upload_images/5617986-0da83613cfdbb6b5.png!slim?imageMogr2/auto-orient/strip|imageView2/2/w/1200/format/webp)
+![消息超车：不同 computation 产生相同 Vector Clock](pics/vector_clock_overtaking_ambiguity.webp)
 
-大家看看左右两张图，两种不一样的计算方式，但是最终 ![p](pics/math-1646292400678.svg) 和 ![q](pics/math-1646292400702.svg) 上面产生了相同的 Vector Clock。也就是说，相同的 Vector Clock 并不代表唯一的 computation。
+大家看看左右两张图，两种不一样的计算方式，但是最终 $p$ 和 $q$ 上面产生了相同的 Vector Clock。也就是说，相同的 Vector Clock 并不代表唯一的 computation。
 
-![img](https:////upload-images.jianshu.io/upload_images/5617986-58f89e3c094b1b13.png!slim?imageMogr2/auto-orient/strip|imageView2/2/w/1026/format/webp)
+![j 事件来源二义性](pics/vector_clock_event_origin_ambiguity.webp)
 
-这张图中，我们可以看看 ![r](pics/math-1646292400716.svg) 节点中的 ![j](pics/math-1646292400722.svg)，我们无法判断这个 ![j](pics/math-1646292400722.svg) 是从 ![p](pics/math-1646292400678.svg) 那边的 ![e](pics/math-1646292400751.svg) 传递过来还是 ![r](pics/math-1646292400716.svg) 自己处理了一个事件，在自己 ![i](pics/math-1646292400741.svg) 的基础上面 +1 。
+这张图中，我们可以看看 $r$ 节点中的 $j$，我们无法判断这个 $j$ 是从 $p$ 那边的 $e$ 传递过来还是 $r$ 自己处理了一个事件，在自己 $i$ 的基础上面 +1 。
 
 **解决办法 1**
 
 在 Vector Clock 中添加事件类型，例如用内部（internal），发送（send），接收（receive）3 种事件表明 Vector Clock。但是这样的话还是有问题，
 
-![img](https:////upload-images.jianshu.io/upload_images/5617986-6c93ed1e1b30d99b.png!slim?imageMogr2/auto-orient/strip|imageView2/2/w/1200/format/webp)
+![方案1：标注 send/receive 仍不唯一](pics/vector_clock_send_receive_labels.webp)
 
 我们标明了 send 和 receive 两种事件，但是结果还是不同的 computation 产生了相同的 Vector Clock。
 
@@ -122,9 +122,9 @@ Vector Clock 是通过向量（数组）包含了一组 Logic Clock，里面每�
 
 将 Vector Clock 改为既包含接收到消息的时间和本地时间。例如下面这个图：
 
-![img](https:////upload-images.jianshu.io/upload_images/5617986-755533fd8804ad28.png!slim?imageMogr2/auto-orient/strip|imageView2/2/w/1200/format/webp)
+![方案2：区间时钟](pics/vector_clock_interval_clocks.webp)
 
-将左边图改为 ![h:(<3,0>,<3,1>),i:(<1,0>,<3,2>,j:(<2,0>),<3,3>)](https://math.jianshu.com/math?formula=h%3A(%3C3%2C0%3E%2C%3C3%2C1%3E)%2Ci%3A(%3C1%2C0%3E%2C%3C3%2C2%3E%2Cj%3A(%3C2%2C0%3E)%2C%3C3%2C3%3E)) ，右边图中变为 ![h:(<3,0>,<3,1>),i:(<2,0>,<3,2>,j:(<1,0>),<3,3>)](https://math.jianshu.com/math?formula=h%3A(%3C3%2C0%3E%2C%3C3%2C1%3E)%2Ci%3A(%3C2%2C0%3E%2C%3C3%2C2%3E%2Cj%3A(%3C1%2C0%3E)%2C%3C3%2C3%3E)) 。
+将左边图改为 $h:(<3,0>,<3,1>),i:(<1,0>,<3,2>,j:(<2,0>),<3,3>)$ ，右边图中变为 $h:(<3,0>,<3,1>),i:(<2,0>,<3,2>,j:(<1,0>),<3,3>)$ 。
 
 通过这种方法，我们能够确定每一种 computation 有着唯一的 Vector Clock。虽然这种会导致 Vector Clock 体积增长了一倍。
 
