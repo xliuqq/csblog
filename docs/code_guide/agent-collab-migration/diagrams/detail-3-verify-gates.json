@@ -1,0 +1,183 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "环节③：验证与机器守门——命令与 gate 清单",
+    "subtitle": "证据匹配改动面：本地证据 → 本地守门 → CI 穷尽（【目标/工具/迁移】三段说明）",
+    "locale": "zh-CN",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "parentHref": "dsh-dev-tools-overview.html",
+    "output": "detail-3-verify-gates.html"
+  },
+  "lanes": [
+    {
+      "id": "local",
+      "label": "Agent 本地证据"
+    },
+    {
+      "id": "localgates",
+      "label": "本地机器守门"
+    },
+    {
+      "id": "ci",
+      "label": "CI 穷尽矩阵"
+    }
+  ],
+  "phases": [
+    {
+      "id": "evidence",
+      "label": "本地证据",
+      "fromCol": 0,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "verdict",
+      "label": "机器裁定",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "focused",
+    "snapshot",
+    "docgates",
+    "buildcheck",
+    "hooks",
+    "verifyfamily",
+    "ci"
+  ],
+  "nodes": [
+    {
+      "id": "focused",
+      "lane": "local",
+      "col": 0,
+      "type": "backend",
+      "label": "聚焦测试",
+      "sublabel": "pnpm run test (vitest)",
+      "width": 165,
+      "explanation": "【目标】最小成本拿到\"改动没破坏行为\"的证据。【工具】pnpm run test (vitest) 只跑受影响模块；改过时行为连同其测试一起改。【迁移】照搬：只跑受影响模块的测试；在 AGENTS.md 写明\"何时必须跑哪层\"的对照清单。"
+    },
+    {
+      "id": "snapshot",
+      "lane": "local",
+      "col": 1,
+      "type": "database",
+      "label": "快照回放",
+      "sublabel": "test:snapshot -t 过滤",
+      "width": 160,
+      "explanation": "【目标】模型/用户可见输出有录制契约，期望 diff 当行为变更评审。【工具】pnpm run test:snapshot（keyless 回放，-t 过滤）；record/refresh 子命令；夹具必须 macOS/Linux 可回放。【迁移】有 LLM/渲染产出的项目才建；照搬\"修夹具不修 normalizer\"与\"期望输出即契约\"两条原则。"
+    },
+    {
+      "id": "docgates",
+      "lane": "local",
+      "col": 2,
+      "type": "backend",
+      "label": "文档门",
+      "sublabel": "pnpm run test:docs",
+      "width": 160,
+      "explanation": "【目标】文档与代码事实一致（链接不腐、类型不漂、翻译不失步）。【工具】test:docs=doc-quick 聚合：verify-md-links/md-wrap/type-equiv/translation-pairing/concrete-terms/doc-refs/repository-references 等；全量 doc-sync 另含网站构建。【迁移】照搬起手式：文档链接检查+代码块可编译；双语配对按需。"
+    },
+    {
+      "id": "buildcheck",
+      "lane": "local",
+      "col": 3,
+      "type": "backend",
+      "label": "构建验证",
+      "sublabel": "build:artifacts → build:check",
+      "width": 170,
+      "explanation": "【目标】宣称\"完成\"之前证明构建产物没坏——源码编译过≠产物没坏。【工具】build:artifacts（tsdown 产 lib/）→ build:check（tsc-compat -b 双聚合面）；编译器三选一（typescript6/7/tsrs）统一经 typescript-compiler.ts 入口。【迁移】照搬：CI 与本地用同一构建入口；把\"完成=构建通过\"写进团队定义。"
+    },
+    {
+      "id": "hooks",
+      "lane": "localgates",
+      "col": 4,
+      "type": "security",
+      "label": "lefthook 钩子",
+      "sublabel": "pre-commit / pre-push",
+      "width": 160,
+      "explanation": "【目标】提交/推送前自动兜底，不依赖人记得跑。【工具】lefthook（install-lefthook.mjs 装 worktree 本地钩子）：pre-commit 管路径安全+git diff --check 尾换行；推送前走 dsh-pre-push-checks 清单。【迁移】照搬：husky/lefthook 配 2–3 个秒级检查；推送清单=\"证据匹配改动面\"，只报告实际跑过的命令。"
+    },
+    {
+      "id": "verifyfamily",
+      "lane": "localgates",
+      "col": 5,
+      "type": "security",
+      "label": "verify-* 家族",
+      "sublabel": "scripts/ 下 106 个守门脚本",
+      "width": 165,
+      "explanation": "【目标】团队红线全部可执行化，机器裁定不掺判断。【工具】106 个 verify-*：no-unknown-casts、empty-catch、concrete-terms、export-jsdoc、doc-budgets、agent-note-format、translation-pairing、client-ui-i18n、cordis-config、runtime-closure…【迁移】改造：每门=一个脚本+一个能抓住的反例测试；报错=位置+修复方向；从最便宜的三门起步。"
+    },
+    {
+      "id": "ci",
+      "lane": "ci",
+      "col": 5,
+      "type": "cloud",
+      "label": "CI 穷尽矩阵",
+      "sublabel": "穷尽覆盖归 CI",
+      "width": 160,
+      "explanation": "【目标】穷尽覆盖与多平台归 CI，本地不全量；失败不绕过。【工具】test:coverage 门与分片合并、typecheck:cross-check 双 major、多平台矩阵（Windows/wine）、hygiene（publint/依赖声明/NodeNext）。【迁移】照搬分层：本地=快速相关，CI=穷尽矩阵；凭据/沙箱失败按最窄提权重试并留证据。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "focused",
+      "to": "snapshot",
+      "label": "行为证据",
+      "variant": "default"
+    },
+    {
+      "from": "snapshot",
+      "to": "docgates",
+      "label": "输出证据",
+      "variant": "default"
+    },
+    {
+      "from": "docgates",
+      "to": "buildcheck",
+      "label": "文档证据",
+      "variant": "default"
+    },
+    {
+      "from": "buildcheck",
+      "to": "hooks",
+      "label": "本地证据齐",
+      "variant": "emphasis"
+    },
+    {
+      "from": "hooks",
+      "to": "verifyfamily",
+      "label": "钩子通过",
+      "variant": "default"
+    },
+    {
+      "from": "verifyfamily",
+      "to": "ci",
+      "label": "矩阵通过",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "证据匹配改动面",
+      "items": [
+        "行为改动→聚焦测试；文档改动→test:docs",
+        "宣称完成前必须 build:check（产物没坏）",
+        "穷尽覆盖归 CI；绝不绕过测试失败"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "环节③迁移要点",
+      "items": [
+        "先配 3 个秒级检查，再逐步加门",
+        "每个门配一个能抓住的反例测试",
+        "本地跑相关、CI 跑穷尽的分层写进文档"
+      ]
+    }
+  ]
+}

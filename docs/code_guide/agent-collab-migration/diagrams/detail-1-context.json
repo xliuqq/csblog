@@ -1,0 +1,164 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "环节①：上下文装载——指令投递工具面",
+    "subtitle": "规则如何抵达每次失忆的 Agent 会话（【目标/工具/迁移】三段说明）",
+    "locale": "zh-CN",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "parentHref": "dsh-dev-tools-overview.html",
+    "output": "detail-1-context.html"
+  },
+  "lanes": [
+    {
+      "id": "flow",
+      "label": "装载顺序：从会话注入到查证"
+    }
+  ],
+  "phases": [
+    {
+      "id": "auto",
+      "label": "自动注入",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "ondemand",
+      "label": "按需装载",
+      "fromCol": 2,
+      "toCol": 4,
+      "variant": "emphasis"
+    },
+    {
+      "id": "keep",
+      "label": "规则源纪律",
+      "fromCol": 5,
+      "toCol": 5,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "inject",
+    "budget",
+    "skill",
+    "mandated",
+    "generated",
+    "discipline"
+  ],
+  "nodes": [
+    {
+      "id": "inject",
+      "lane": "flow",
+      "col": 0,
+      "type": "backend",
+      "label": "会话注入",
+      "sublabel": "AGENTS.md 树自动加载",
+      "width": 150,
+      "explanation": "【目标】每次失忆的会话自动带上正确规则，不靠人记得投喂。【工具】根/子树 AGENTS.md 宿主自动注入；CLAUDE.md 是 9 字节指针文件，多工具同名同规；改规则永远只改 AGENTS.md 本体。【迁移】照搬：仓库根放 AGENTS.md 写常驻规则；同时用多个 AI 工具就加同名指针；每条规则 1–3 行+指向详情的链接。"
+    },
+    {
+      "id": "budget",
+      "lane": "flow",
+      "col": 1,
+      "type": "security",
+      "label": "常驻预算",
+      "sublabel": "verify-doc-budgets",
+      "width": 140,
+      "explanation": "【目标】常驻指令有界，上下文不被撑爆——每会话注入的内容是按次付费的。【工具】doc-budgets.manifest.json 给每份常驻文件定 target/ceiling；verify-doc-budgets 拒绝超限；超限处置：先搬走→再压缩→确需才申请提额。【迁移】照搬：给常驻规则设行数/字数上限并机器检查；上限是护栏不是缩减目标。"
+    },
+    {
+      "id": "skill",
+      "lane": "flow",
+      "col": 2,
+      "type": "messagebus",
+      "label": "Skill 装载",
+      "sublabel": "frontmatter 触发加载",
+      "width": 150,
+      "explanation": "【目标】任务知识按需装载，不占常驻上下文。【工具】.agents/skills/*/SKILL.md 的 name/description（\"Use when…\"）声明触发条件；本仓库 25+ 个（pre-push-checks、code-review、pr-description、client-ui-ux…）。【迁移】照搬：把团队高频任务流程写成 skill 文件（部署、发布、评审清单），Claude Code/Codex 等都认这个格式。"
+    },
+    {
+      "id": "mandated",
+      "lane": "flow",
+      "col": 3,
+      "type": "database",
+      "label": "强制前置阅读",
+      "sublabel": "按改动面选择文档",
+      "width": 150,
+      "explanation": "【目标】触碰高危领域前必须先读对应防御知识——深文档没人主动读，就用指令逼读。【工具】architecture.md（改 packages/ 前必读）、defensive-patterns/ 按 artifact 分域页、core-guidelines/ 编号规则。【迁移】照搬\"强制前置\"模式：在 AGENTS.md 写明\"改 X 前必读 Y\"；Y 按你的架构分页，一页一域。"
+    },
+    {
+      "id": "generated",
+      "lane": "flow",
+      "col": 4,
+      "type": "database",
+      "label": "生成式参考",
+      "sublabel": "源码生成，禁手改",
+      "width": 150,
+      "explanation": "【目标】参考文档与源码机器同步，永不腐烂。【工具】生成器从源码产出 subsystems/、tool-catalog、config-catalog 等，新鲜度门控；粘贴的类型用 type-equiv 登记防漂移。【迁移】需改造：API schema、路由表等可从源码生成；原则=生成物禁手改、过时即红灯。"
+    },
+    {
+      "id": "discipline",
+      "lane": "flow",
+      "col": 5,
+      "type": "security",
+      "label": "规则源纪律",
+      "sublabel": "子树不重抄全局规则",
+      "width": 140,
+      "explanation": "【目标】每类事实只有一个家，避免两份规则漂移打架。【工具】tier 表定义各层职责；slop checklist 第一条=用特征短语搜重复规则并合并。【迁移】照搬：写一张\"什么事实放哪\"对照表；发现重复规则就合并、原地留一行链接。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "inject",
+      "to": "budget",
+      "label": "常驻注入",
+      "variant": "default"
+    },
+    {
+      "from": "budget",
+      "to": "skill",
+      "label": "预算门",
+      "variant": "default"
+    },
+    {
+      "from": "skill",
+      "to": "mandated",
+      "label": "按任务加载",
+      "variant": "emphasis"
+    },
+    {
+      "from": "mandated",
+      "to": "generated",
+      "label": "强制前置",
+      "variant": "default"
+    },
+    {
+      "from": "generated",
+      "to": "discipline",
+      "label": "查证时读",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "上下文经济学",
+      "items": [
+        "常驻的少而精：每会话自动加载，1–3 行+链接",
+        "深入的按需读：触碰对应领域时强制前置",
+        "生成的禁手改：与源码机器同步"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "环节①迁移要点",
+      "items": [
+        "AGENTS.md+指针文件：今天就能做",
+        "给常驻规则设字数上限并机器检查",
+        "高频任务流程逐个写成 skill 文件"
+      ]
+    }
+  ]
+}

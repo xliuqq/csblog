@@ -1,0 +1,5 @@
+# Archify finalize evidence receipts (absolute local paths, not content)
+*.finalize.json
+*.delivery.json
+*.finalize-summary.json
+*.browser-check.json

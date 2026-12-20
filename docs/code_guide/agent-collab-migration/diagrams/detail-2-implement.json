@@ -1,0 +1,164 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "环节②：编码实施——领域技能与代码纪律",
+    "subtitle": "写代码时装载的 skill 与遵循的可执行规则（【目标/工具/迁移】三段说明）",
+    "locale": "zh-CN",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "parentHref": "dsh-dev-tools-overview.html",
+    "output": "detail-2-implement.html"
+  },
+  "lanes": [
+    {
+      "id": "flow",
+      "label": "实施顺序：从领域技能到成文纪律"
+    }
+  ],
+  "phases": [
+    {
+      "id": "pre",
+      "label": "技能前置",
+      "fromCol": 0,
+      "toCol": 0,
+      "variant": "emphasis"
+    },
+    {
+      "id": "write",
+      "label": "写码与注册",
+      "fromCol": 1,
+      "toCol": 2
+    },
+    {
+      "id": "surface",
+      "label": "表层纪律",
+      "fromCol": 3,
+      "toCol": 5,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "skills",
+    "code",
+    "plugin",
+    "i18n",
+    "errors",
+    "prose"
+  ],
+  "nodes": [
+    {
+      "id": "skills",
+      "lane": "flow",
+      "col": 0,
+      "type": "messagebus",
+      "label": "领域技能加载",
+      "sublabel": "按改动面选 SKILL.md",
+      "width": 150,
+      "explanation": "【目标】按改动面装载对应领域手册，避免凭通用直觉犯领域错误。【工具】dsh-client-ui-ux/dsh-responsive-ui（UI）、dsh-error-handling（失败）、dsh-session-projection（会话）、cordis-styling-nitpicking（插件三 P0）。【迁移】照搬：为每个高风险领域写一份 skill/清单（安全、迁移、性能），触发条件写进 frontmatter。"
+    },
+    {
+      "id": "code",
+      "lane": "flow",
+      "col": 1,
+      "type": "backend",
+      "label": "写码纪律",
+      "sublabel": "strict TS + 判别联合",
+      "width": 145,
+      "explanation": "【目标】类型系统当契约用，堵住\"硬转绕过\"。【工具】strict + noImplicitAny；verify-no-unknown-casts（有存量基线）；封闭联合 assertNever 收尾；只在解析/配置/队列/模型 JSON/持久化/进程/wire 边界做校验。【迁移】照搬禁令：JS 用 eslint no-explicit-any、Python 用 mypy strict；判别联合漏分支让编译器兜底。"
+    },
+    {
+      "id": "plugin",
+      "lane": "flow",
+      "col": 2,
+      "type": "backend",
+      "label": "插件与注册",
+      "sublabel": "ctx.effect() + disposer",
+      "width": 150,
+      "explanation": "【目标】新能力走扩展点，核心循环不被随手改；注册可撤销。【工具】ctx.effect()/ctx.on() + register 返回 disposer；waterfall 监听器必须 next()；可调参数=校验过的 Config 字段。【迁移】照搬思想：中间件/插件注册必须返回清理函数；可变参数进配置文件并校验，协议常量除外。"
+    },
+    {
+      "id": "i18n",
+      "lane": "flow",
+      "col": 3,
+      "type": "frontend",
+      "label": "文案国际化",
+      "sublabel": "typed 字典 + t()",
+      "width": 145,
+      "explanation": "【目标】文案归 locale 所有，杜绝硬编码散落。【工具】类型化字典 + t() 或本地化 props；verify-client-ui-i18n 拒绝 JSX/模板/aria 里的裸文案。【迁移】照搬：i18n 框架（i18next 等）+ 一条\"裸字符串禁令\"lint 规则；单语项目也可只留\"文案不进代码\"。"
+    },
+    {
+      "id": "errors",
+      "lane": "flow",
+      "col": 4,
+      "type": "security",
+      "label": "结构化失败",
+      "sublabel": "HarnessError 契约",
+      "width": 145,
+      "explanation": "【目标】失败结构化、可定位、不静默吞。【工具】HarnessError（error.name/code 必达 tool/result）；verify-empty-catch 强制空 catch 点名错误与理由。【迁移】照搬：定义项目错误基类（code+cause）；lint 禁空 catch 或强制注释\"为什么安全\"；catch-and-continue 需状态所有者确认前置条件。"
+    },
+    {
+      "id": "prose",
+      "lane": "flow",
+      "col": 5,
+      "type": "messagebus",
+      "label": "注释与文档",
+      "sublabel": "dsh-prose-standard",
+      "width": 145,
+      "explanation": "【目标】注释/文档陈述完整契约而非推理过程——读代码的包括 AI，没文档只能猜。【工具】dsh-prose-standard；verify-export-jsdoc 强制 @param/@returns；verify-concrete-terms 禁隐喻词。【迁移】照搬：导出必带 docstring 的 lint；评审清单加\"删推理叙事、禁隐喻\"；README 随代码同 diff 更新。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "skills",
+      "to": "code",
+      "label": "技能就位",
+      "variant": "emphasis"
+    },
+    {
+      "from": "code",
+      "to": "plugin",
+      "label": "类型与边界",
+      "variant": "default"
+    },
+    {
+      "from": "plugin",
+      "to": "i18n",
+      "label": "扩展点",
+      "variant": "default"
+    },
+    {
+      "from": "i18n",
+      "to": "errors",
+      "label": "表层纪律",
+      "variant": "default"
+    },
+    {
+      "from": "errors",
+      "to": "prose",
+      "label": "失败成文",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "扩展点优先",
+      "items": [
+        "新行为走插件扩展点，不动 agent-loop",
+        "默认值是显式 resolve(request): Spec 步骤",
+        "dsh-shell 的 request/spec 拆分是模板"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "环节②迁移要点",
+      "items": [
+        "红线做成 linter 规则，别靠 code review 抓",
+        "错误基类+空 catch 禁令：性价比最高的两件",
+        "领域手册按高风险域逐个写"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "迁移地图：生效机制 × 三色判定",
+    "subtitle": "每类文件靠什么机制生效，能否带去其他项目（🟢照搬 · 🟡改造 · 🔴独有）",
+    "locale": "zh-CN",
+    "output": "migration-map-tree.html",
+    "quality_profile": "showcase"
+  },
+  "nodes": [
+    {
+      "id": "map",
+      "label": "人机协同体系迁移地图",
+      "sublabel": "七种生效机制 · 逐层补细节"
+    },
+    {
+      "id": "m1",
+      "parent": "map",
+      "label": "① 自动注入",
+      "sublabel": "每会话开头被运行时自动装载，零触发成本"
+    },
+    {
+      "id": "m1-agents",
+      "parent": "m1",
+      "label": "AGENTS.md 分层树",
+      "sublabel": "🟢照搬 · 根管全局一行结论+链接，子树管局部不重抄"
+    },
+    {
+      "id": "m1-claude",
+      "parent": "m1",
+      "label": "多工具指针同名",
+      "sublabel": "🟢照搬 · CLAUDE.md 指向 AGENTS.md，规则只有一份"
+    },
+    {
+      "id": "m1-budget",
+      "parent": "m1",
+      "label": "常驻文档字数预算",
+      "sublabel": "🟡改造 · target/ceiling 台账按你的文档重列"
+    },
+    {
+      "id": "m2",
+      "parent": "map",
+      "label": "② 触发加载",
+      "sublabel": "任务与 frontmatter 描述匹配时装载"
+    },
+    {
+      "id": "m2-skill",
+      "parent": "m2",
+      "label": "SKILL.md 任务手册",
+      "sublabel": "🟢照搬 · name+Use when 可判定触发条件"
+    },
+    {
+      "id": "m2-outer",
+      "parent": "m2",
+      "label": "规则家外置委托",
+      "sublabel": "🟢照搬 · skill 只做入口，不复制规则内容"
+    },
+    {
+      "id": "m2-content",
+      "parent": "m2",
+      "label": "23 个 dsh-* 内容",
+      "sublabel": "🔴独有 · DeepSeek 专属规则与流程不迁"
+    },
+    {
+      "id": "m3",
+      "parent": "map",
+      "label": "③ 前置阅读契约",
+      "sublabel": "由机制①命令\"改前必读\"，评审引用二次强制"
+    },
+    {
+      "id": "m3-arch",
+      "parent": "m3",
+      "label": "architecture.md 定位图",
+      "sublabel": "🟢照搬 · 改核心前必读的有序地图"
+    },
+    {
+      "id": "m3-defensive",
+      "parent": "m3",
+      "label": "defensive-patterns 分页",
+      "sublabel": "🟡改造 · 按你的工件类型重分页"
+    },
+    {
+      "id": "m3-guidelines",
+      "parent": "m3",
+      "label": "core-guidelines 编号制",
+      "sublabel": "🟡改造 · 编号规则使评审可引用 ID"
+    },
+    {
+      "id": "m4",
+      "parent": "map",
+      "label": "④ 机器强制",
+      "sublabel": "编进改动必须通过的命令，红即失败"
+    },
+    {
+      "id": "m4-standard",
+      "parent": "m4",
+      "label": "gate 设计标准",
+      "sublabel": "🟢照搬 · 拒绝反例+报错即修复指引"
+    },
+    {
+      "id": "m4-ci",
+      "parent": "m4",
+      "label": "本地快门/CI 矩阵两级",
+      "sublabel": "🟢照搬 · 本地只跑相关，穷尽归 CI"
+    },
+    {
+      "id": "m4-verify",
+      "parent": "m4",
+      "label": "verify-* 家族本体",
+      "sublabel": "🟡改造 · 用你的栈重写 5-10 个最值钱的"
+    },
+    {
+      "id": "m4-hooks",
+      "parent": "m4",
+      "label": "提交钩子链",
+      "sublabel": "🟡改造 · lefthook 换成你栈的等价物"
+    },
+    {
+      "id": "m5",
+      "parent": "map",
+      "label": "⑤ 评审引用",
+      "sublabel": "语义层：gate 测不了的设计正确性归人"
+    },
+    {
+      "id": "m5-review",
+      "parent": "m5",
+      "label": "评审五段式剧本",
+      "sublabel": "🟢照搬 · 先读规则后读 diff，引用规则 ID"
+    },
+    {
+      "id": "m5-funnel",
+      "parent": "m5",
+      "label": "三层质量漏斗",
+      "sublabel": "🟢照搬 · 自检→机器→语义，边界不可自动化"
+    },
+    {
+      "id": "m6",
+      "parent": "map",
+      "label": "⑥ 配对同步",
+      "sublabel": "结构性耦合：动一侧另一侧 gate 变红"
+    },
+    {
+      "id": "m6-snap",
+      "parent": "m6",
+      "label": "期望输出即契约",
+      "sublabel": "🟡改造 · 有模型产出/外部可见行为才建"
+    },
+    {
+      "id": "m6-i18n",
+      "parent": "m6",
+      "label": "双语对节哈希",
+      "sublabel": "🟡改造 · 双语文档项目才建，最小补丁不重译"
+    },
+    {
+      "id": "m6-gen",
+      "parent": "m6",
+      "label": "生成目录新鲜度门",
+      "sublabel": "🔴独有 · 绑定 DSH 源码结构的目录"
+    },
+    {
+      "id": "m7",
+      "parent": "map",
+      "label": "⑦ 决策记忆",
+      "sublabel": "记录为什么+放弃了什么，分歧导向讨论"
+    },
+    {
+      "id": "m7-notes",
+      "parent": "m7",
+      "label": "Agent Notes 生命周期",
+      "sublabel": "🟢照搬 · 路径即状态+备选方案强制"
+    },
+    {
+      "id": "m7-frozen",
+      "parent": "m7",
+      "label": "冻结归档制度",
+      "sublabel": "🟢照搬 · 历史 只增不删 不作现状依据"
+    },
+    {
+      "id": "m7-check",
+      "parent": "m7",
+      "label": "格式校验脚本",
+      "sublabel": "🟡改造 · 状态/目录互检百行级自写"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "三色判定标准",
+      "items": [
+        "🟢 机制与模式本身，零 DeepSeek 专有内容",
+        "🟡 思想通用，实现绑定本仓库结构需重写",
+        "🔴 依赖特定框架运行时或数据模型"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "第一周照搬清单",
+      "items": [
+        "仓库根放 AGENTS.md，子目录按需分层",
+        "pre-commit 先跑最便宜的三个检查",
+        "立\"证据匹配改动面\"与\"备选强制\"两条规矩"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "读图方法",
+      "items": [
+        "分支 = 生效机制（文件靠什么起作用）",
+        "叶节点颜色 = 迁移判定",
+        "逐层细节在 installment 1-7 讲解中展开"
+      ]
+    }
+  ]
+}
