@@ -1,0 +1,315 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "deepseek-harness 开发流程总览（工具能力地图）",
+    "subtitle": "点击带角标节点进入环节细节图；每个节点含【目标/工具/迁移】三段说明",
+    "locale": "zh-CN",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "output": "dsh-dev-tools-overview.html"
+  },
+  "lanes": [
+    {
+      "id": "human",
+      "label": "人：决策与把关"
+    },
+    {
+      "id": "agent",
+      "label": "AI Agent：实施与自证"
+    },
+    {
+      "id": "gates",
+      "label": "机器守门：确定性裁定"
+    },
+    {
+      "id": "memory",
+      "label": "沉淀层：文档与决策记忆"
+    }
+  ],
+  "phases": [
+    {
+      "id": "phase-load",
+      "label": "装载",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "phase-build",
+      "label": "实施与自证",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "phase-verdict",
+      "label": "守门与裁决",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "security"
+    }
+  ],
+  "groups": [
+    {
+      "id": "funnel2",
+      "label": "三层漏斗第 2 层：机器裁定，不做判断",
+      "lane": "gates",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    },
+    {
+      "id": "sediment",
+      "label": "同 PR 沉淀：决策与文档",
+      "lane": "memory",
+      "fromCol": 2,
+      "toCol": 4,
+      "variant": "dashed"
+    },
+    {
+      "id": "approval",
+      "label": "人批准：不可逆与对外动作",
+      "lane": "human",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "request",
+    "load",
+    "implement",
+    "evidence",
+    "localgates",
+    "ci",
+    "review"
+  ],
+  "nodes": [
+    {
+      "id": "request",
+      "lane": "human",
+      "col": 0,
+      "type": "external",
+      "label": "人的委托",
+      "sublabel": "方向·取舍·显式审批",
+      "width": 150,
+      "explanation": "【目标】把决策权按风险分配：方向、方案取舍、合并与发布归人，防止 Agent 在不可逆动作上自作主张。【工具】无专用工具；显式审批项：designer approval（插件图标）、dsh-translate-docs 翻译调用、文档字数上限调整。【迁移】直接照搬\"决策权=风险的函数\"清单：合并、发布、对外动作必须人批；可逆且局部的交给 Agent 自主。"
+    },
+    {
+      "id": "load",
+      "lane": "agent",
+      "col": 1,
+      "type": "backend",
+      "label": "上下文装载",
+      "sublabel": "环节①细节图 →",
+      "width": 170,
+      "href": "detail-1-context.html",
+      "explanation": "【目标】让每次失忆的会话带着正确规则开工，不靠人记得投喂。【工具】AGENTS.md 树自动注入、CLAUDE.md 指针、SKILL.md frontmatter 按任务装载；细节见环节①图。【迁移】直接照搬：仓库根放 AGENTS.md，子目录按需分层；深文档标注\"改 X 前必读\"。"
+    },
+    {
+      "id": "implement",
+      "lane": "agent",
+      "col": 2,
+      "type": "backend",
+      "label": "编码实施",
+      "sublabel": "环节②细节图 →",
+      "width": 170,
+      "href": "detail-2-implement.html",
+      "explanation": "【目标】写出符合纪律的代码而非\"能跑就行\"——Agent 因为知道后面有 gate 会查，写码行为就不同。【工具】core-guidelines 编号规则、领域 skill、i18n 字典；细节见环节②图。【迁移】照搬思路：把团队红线做成 linter/AST 规则，让守门改变写码习惯。"
+    },
+    {
+      "id": "evidence",
+      "lane": "agent",
+      "col": 3,
+      "type": "backend",
+      "label": "证据匹配验证",
+      "sublabel": "环节③细节图 →",
+      "width": 180,
+      "href": "detail-3-verify-gates.html",
+      "explanation": "【目标】用最小成本证明\"改动没破坏行为\"，不默认全量。【工具】聚焦测试、test:snapshot、test:docs、build:check；细节见环节③图。【迁移】照搬原则：验证范围=改动范围；把\"何时必须跑什么\"写成清单文档化。"
+    },
+    {
+      "id": "localgates",
+      "lane": "gates",
+      "col": 4,
+      "type": "security",
+      "label": "本地 gate",
+      "sublabel": "环节③细节图 →",
+      "width": 150,
+      "href": "detail-3-verify-gates.html",
+      "explanation": "【目标】规则不靠自觉：违规当场被机器抓住，报错可行动。【工具】lefthook 钩子 + scripts/ 下 106 个 verify-* 脚本；细节见环节③图。【迁移】照搬起手式：先配 3 个最便宜的检查（格式、尾换行、禁用模式），每个门配一个能拒绝的真实反例。"
+    },
+    {
+      "id": "ci",
+      "lane": "gates",
+      "col": 5,
+      "type": "cloud",
+      "label": "CI 穷尽矩阵",
+      "sublabel": "环节③细节图 →",
+      "width": 150,
+      "href": "detail-3-verify-gates.html",
+      "explanation": "【目标】穷尽覆盖与多平台验证归 CI，本地永远不全量。【工具】test:coverage 覆盖率门、另一 TypeScript major 交叉查、多平台矩阵、hygiene；细节见环节③图。【迁移】照搬分层：CI 至少含覆盖率+另一环境验证+依赖卫生三项。"
+    },
+    {
+      "id": "review",
+      "lane": "human",
+      "col": 5,
+      "type": "security",
+      "label": "语义评审与合并",
+      "sublabel": "环节⑤细节图 →",
+      "width": 170,
+      "href": "detail-5-review.html",
+      "explanation": "【目标】人把住机器测不了的\"设计对不对\"。【工具】change-scope 改动面报告、dsh-code-review 对照规则源判读并引用规则 ID、dsh-pr-description；细节见环节⑤图。【迁移】照搬：评审先跑改动面工具再读 diff；blocker 与 nit 分开报。"
+    },
+    {
+      "id": "rework",
+      "lane": "human",
+      "col": 3,
+      "type": "security",
+      "label": "打回返工",
+      "sublabel": "红灯或评审发现",
+      "width": 140,
+      "explanation": "【目标】失败可修复且绝不静默绕过。【工具】gate 的机器可读诊断（receipt 指明位置与 supportedFixes）；两轮修不完升级给人。【迁移】照搬：让工具报错=位置+修复方向；给 AI 定\"两轮修复不成必须上报\"的规矩。"
+    },
+    {
+      "id": "notes",
+      "lane": "memory",
+      "col": 2,
+      "type": "database",
+      "label": "Agent Notes",
+      "sublabel": "环节④细节图 →",
+      "width": 150,
+      "href": "detail-4-record.html",
+      "explanation": "【目标】决策的\"为什么+放弃了什么\"活到下次会话，防止翻案。【工具】.agents/notes/ 四级目录编码状态 + verify-agent-note-format；细节见环节④图。【迁移】直接照搬：用 docs/adr/ 或 DECISIONS.md 记决策，\"被否备选\"章节设为强制。"
+    },
+    {
+      "id": "docs",
+      "lane": "memory",
+      "col": 3,
+      "type": "database",
+      "label": "文档与双语对",
+      "sublabel": "环节④细节图 →",
+      "width": 160,
+      "href": "detail-4-record.html",
+      "explanation": "【目标】文档与代码事实一致、双语成对同步。【工具】tier 表（一个事实一个家）、doc-sync 聚合、verify-translation-pairing 节哈希；细节见环节④图。【迁移】\"一个事实一个家\"照搬；双语对只在确需中英双份的项目建。"
+    },
+    {
+      "id": "snapshots",
+      "lane": "memory",
+      "col": 4,
+      "type": "database",
+      "label": "记录会话快照",
+      "sublabel": "环节④细节图 →",
+      "width": 150,
+      "href": "detail-4-record.html",
+      "explanation": "【目标】模型可见输出有契约：录制/回放分离，期望输出当行为契约评审。【工具】test:snapshot keyless 回放、TS+Python 双 SDK 期望同 PR；细节见环节④图。【迁移】有 LLM 产出的项目才建；\"期望 diff 按行为变更评审\"的原则通用。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "request",
+      "to": "load",
+      "label": "委托+约束",
+      "variant": "emphasis"
+    },
+    {
+      "from": "load",
+      "to": "implement",
+      "label": "规则在手",
+      "variant": "default"
+    },
+    {
+      "from": "implement",
+      "to": "evidence",
+      "label": "改动完成",
+      "variant": "default"
+    },
+    {
+      "from": "evidence",
+      "to": "localgates",
+      "label": "本地证据",
+      "variant": "default"
+    },
+    {
+      "from": "localgates",
+      "to": "ci",
+      "label": "绿了才推送",
+      "variant": "default"
+    },
+    {
+      "from": "ci",
+      "to": "review",
+      "label": "CI 全绿",
+      "variant": "emphasis"
+    },
+    {
+      "from": "localgates",
+      "to": "rework",
+      "label": "红灯",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "rework",
+      "to": "implement",
+      "label": "修复重交",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "from": "evidence",
+      "to": "snapshots",
+      "label": "可见改动→快照",
+      "variant": "dashed"
+    },
+    {
+      "from": "implement",
+      "to": "notes",
+      "label": "持久决策→笔记",
+      "variant": "dashed"
+    },
+    {
+      "from": "implement",
+      "to": "docs",
+      "label": "同 PR 更新",
+      "variant": "dashed"
+    },
+    {
+      "from": "review",
+      "to": "rework",
+      "label": "评审意见",
+      "variant": "dashed",
+      "role": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "三层质量漏斗",
+      "items": [
+        "AI 自检：证据匹配改动面，不默认全量",
+        "机器守门：verify-* 与 CI 穷尽矩阵，机械可复现",
+        "语义审查：设计正确性归人，守门测不了"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "决策权 = 风险的函数",
+      "items": [
+        "可逆·局部·规则明确 → Agent 自主执行",
+        "不可逆·对外·方案取舍 → 必须人批准",
+        "与 Agent Note 分歧 → 设计讨论，不是自动否决"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "迁移卡片：三周节奏",
+      "items": [
+        "第一周：根 AGENTS.md + 3 个便宜检查 + 证据匹配规矩",
+        "第二周：高频任务 skill 化 + 决策记录模板（alternatives 强制）",
+        "逐步：守门家族按自己的栈重写，每个门配真实反例"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "环节⑤：评审与合并——评审工具链",
+    "subtitle": "从推送纪律到合并裁决：每步的具体工具（【目标/工具/迁移】三段说明）",
+    "locale": "zh-CN",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "parentHref": "dsh-dev-tools-overview.html",
+    "output": "detail-5-review.html"
+  },
+  "lanes": [
+    {
+      "id": "push",
+      "label": "推送与 PR 准备"
+    },
+    {
+      "id": "review",
+      "label": "评审与裁决"
+    }
+  ],
+  "phases": [
+    {
+      "id": "prepare",
+      "label": "准备",
+      "fromCol": 0,
+      "toCol": 2
+    },
+    {
+      "id": "judge",
+      "label": "评审与合并",
+      "fromCol": 3,
+      "toCol": 5,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "prepush",
+    "push",
+    "prdesc",
+    "reviewrun",
+    "crossreview",
+    "merge"
+  ],
+  "nodes": [
+    {
+      "id": "prepush",
+      "lane": "push",
+      "col": 0,
+      "type": "security",
+      "label": "推送前检查",
+      "sublabel": "dsh-pre-push-checks",
+      "width": 165,
+      "explanation": "【目标】推送前的证据与改动面匹配，防止\"跑过测试了\"式空话。【工具】dsh-pre-push-checks 清单：行为改动→聚焦测试；文档→doc-sync；provider→真实 API e2e；只报告实际运行过的命令。【迁移】照搬：团队推送清单写进 AGENTS.md；\"不默认全量\"明文化；全量彩排仅限显式请求。"
+    },
+    {
+      "id": "push",
+      "lane": "push",
+      "col": 1,
+      "type": "messagebus",
+      "label": "推送与分支",
+      "sublabel": "--force-with-lease + rerere",
+      "width": 165,
+      "explanation": "【目标】Git 历史刻意、改写可恢复。【工具】rebase 开 rerere.enabled 复用冲突解；--force-with-lease 远端有移动即中止，禁裸 --force；merge-forward 仅 PR 作者显式要求。【迁移】直接照搬：这组 git 配置与规则原样可用，几乎零成本。"
+    },
+    {
+      "id": "prdesc",
+      "lane": "push",
+      "col": 2,
+      "type": "backend",
+      "label": "PR 描述与标签",
+      "sublabel": "dsh-pr-description + taxonomy",
+      "width": 170,
+      "explanation": "【目标】PR 自描述、可审、对外安全。【工具】dsh-pr-description（含模块职责与依赖边表）；dsh-public-content-check 扫 diff/提交信息/分支名；一个 kind/* + 全部 area/* 标签。【迁移】照搬 PR 模板三件套：影响声明、自查清单、标签体系；公开内容自查对开源项目尤其重要。"
+    },
+    {
+      "id": "reviewrun",
+      "lane": "review",
+      "col": 3,
+      "type": "security",
+      "label": "语义评审",
+      "sublabel": "dsh-code-review",
+      "width": 160,
+      "explanation": "【目标】语义正确性有人把关——机器 gate 与 CI 都测不了\"设计对不对\"。【工具】pnpm --silent run change-scope --base --head 先定位改动面与脏层，再按规则源判读、引用违规规则 ID；blocker 与 nit 分开。【迁移】改造：change-scope 可用 git diff+目录映射复刻；\"先定位改动面再读码\"与\"引用规则 ID\"通用。"
+    },
+    {
+      "id": "crossreview",
+      "lane": "review",
+      "col": 4,
+      "type": "messagebus",
+      "label": "AI 交叉审",
+      "sublabel": "被审方的行为契约",
+      "width": 160,
+      "explanation": "【目标】AI 互审有行为契约：不表演、不越权。【工具】review skill 条款：逐条核实、该修就修该驳就驳、不做表演性认同；与 Agent Note 分歧=设计讨论邀请，由人裁决。【迁移】照搬：给\"被审的 AI\"写行为守则；分歧走讨论流程而非默认服从或默认否决。"
+    },
+    {
+      "id": "merge",
+      "lane": "review",
+      "col": 5,
+      "type": "security",
+      "label": "合并与发布",
+      "sublabel": "checks 绿才合并",
+      "width": 160,
+      "explanation": "【目标】合并即义务清零：文档、笔记、升级指南、快照都已随 PR 落地。【工具】分支保护 checks 绿门槛；release 分支经 worktree-sync 回 master；发布分类见 packages/README.md。【迁移】照搬：必过检查上分支保护；合并前清单（文档同步/决策记录/迁移说明）写进 PR 模板。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "prepush",
+      "to": "push",
+      "label": "证据齐备",
+      "variant": "default"
+    },
+    {
+      "from": "push",
+      "to": "prdesc",
+      "label": "历史干净",
+      "variant": "default"
+    },
+    {
+      "from": "prdesc",
+      "to": "reviewrun",
+      "label": "提交评审",
+      "variant": "emphasis"
+    },
+    {
+      "from": "reviewrun",
+      "to": "crossreview",
+      "label": "逐条核实",
+      "variant": "default"
+    },
+    {
+      "from": "crossreview",
+      "to": "merge",
+      "label": "达成一致",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "评审的边界",
+      "items": [
+        "机器 gate 与 CI 测不了的语义正确性归评审",
+        "与 Agent Note 分歧 = 设计讨论邀请",
+        "merge-forward 仅作者显式要求"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "环节⑤迁移要点",
+      "items": [
+        "PR 模板三件套今天就能上",
+        "\"先跑改动面工具再读 diff\"提升评审质量最明显",
+        "给被审 AI 写行为守则，防表演性认同"
+      ]
+    }
+  ]
+}

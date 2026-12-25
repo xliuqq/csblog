@@ -1,0 +1,190 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "环节④：沉淀——决策、文档、翻译、快照与升级指南",
+    "subtitle": "同 PR 沉淀义务及其对应守门（【目标/工具/迁移】三段说明）",
+    "locale": "zh-CN",
+    "animation": "trace",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "parentHref": "dsh-dev-tools-overview.html",
+    "output": "detail-4-record.html"
+  },
+  "lanes": [
+    {
+      "id": "write",
+      "label": "Agent 同 PR 写入义务"
+    },
+    {
+      "id": "gates",
+      "label": "对应守门",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "decision",
+      "label": "决策与文档",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "paired",
+      "label": "双语与回放",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "release",
+      "label": "版本治理",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "security"
+    }
+  ],
+  "mainPath": [
+    "note",
+    "docsync",
+    "i18npair",
+    "snapshots",
+    "upgrade"
+  ],
+  "nodes": [
+    {
+      "id": "note",
+      "lane": "write",
+      "col": 0,
+      "type": "database",
+      "label": "Agent Notes",
+      "sublabel": "proposed → implemented",
+      "width": 160,
+      "explanation": "【目标】决策的\"为什么+放弃了什么\"持久保存——不记录被否备选的决策会招来反复翻案。【工具】.agents/notes/ 四级目录编码状态（proposed/implemented/rejected/archived）；Alternatives considered 章节强制；机械改动豁免。【迁移】直接照搬：ADR（docs/adr/NNNN.md）或 DECISIONS.md；\"被否备选及原因\"一节设为强制模板。"
+    },
+    {
+      "id": "docsync",
+      "lane": "write",
+      "col": 1,
+      "type": "database",
+      "label": "文档同步",
+      "sublabel": "README/JSDoc 同 diff",
+      "width": 160,
+      "explanation": "【目标】文档随代码更新，事实只有一个家。【工具】tier 表定各层唯一职责；dsh-doc-writing 跑 slop checklist（重复规则、越层历史、推理复述、段落墙）。【迁移】照搬：PR 模板加\"README/文档是否同步\"自查项；写一张\"什么事实放哪\"对照表；评审删推理叙事。"
+    },
+    {
+      "id": "i18npair",
+      "lane": "write",
+      "col": 2,
+      "type": "database",
+      "label": "双语对",
+      "sublabel": "foo.md + .zh.md + .i18n.yaml",
+      "width": 170,
+      "explanation": "【目标】双语文档成对同步，永不单边落地。【工具】三兄弟文件同目录合并；.i18n.yaml 按节哈希定位漂移；一侧改动对侧最小补丁（永不整篇重译）；术语以 terminology.md 为准。【迁移】按需：确需双语文档的项目才建；\"双语同权、逐文档定原文\"与\"最小补丁\"原则通用。"
+    },
+    {
+      "id": "snapshots",
+      "lane": "write",
+      "col": 3,
+      "type": "database",
+      "label": "快照与 SDK 对齐",
+      "sublabel": "夹具回放 + 双 SDK 期望",
+      "width": 170,
+      "explanation": "【目标】模型/用户可见输出有契约，接口变更两边同步。【工具】recorded-session 快照；agent-loop/SessionEventMap 变更同 PR 更新 TS+Python 双 SDK 期望输出。【迁移】有 LLM 产出的项目照搬\"录制/回放分离+期望即契约\"；纯后端无渲染产出的项目可跳过。"
+    },
+    {
+      "id": "upgrade",
+      "lane": "write",
+      "col": 4,
+      "type": "database",
+      "label": "升级指南",
+      "sublabel": "dsh-create-upgrade-guide",
+      "width": 160,
+      "explanation": "【目标】破坏性变更的代价被显式记录，消费者有路可循。【工具】dsh-create-upgrade-guide skill；SESSION_FORMAT_VERSION 只在判别符防不住误读时 bump；SQLite SCHEMA_VERSION 单调；迁移只加后继、永不删历史代际。【迁移】照搬：CHANGELOG+UPGRADE 惯例；破坏性变更必须附迁移说明才准合并。"
+    },
+    {
+      "id": "notegate",
+      "lane": "gates",
+      "col": 2,
+      "type": "security",
+      "label": "笔记格式门",
+      "sublabel": "verify-agent-note-*",
+      "width": 160,
+      "explanation": "【目标】记录格式机器校验，防止笔记劣化成散文。【工具】verify-agent-note-format（头部块+骨架章节+状态一致性）、verify-agent-note-classification（closed class 树）、verify-archived-agent-notes（归档冻结封存）。【迁移】照搬：ADR 用脚本校验必备章节；归档只封存不删除，哈希入清单。"
+    },
+    {
+      "id": "pairgate",
+      "lane": "gates",
+      "col": 4,
+      "type": "security",
+      "label": "翻译配对门",
+      "sublabel": "verify-translation-pairing",
+      "width": 165,
+      "explanation": "【目标】双语一致性可机器发现；同时诚实声明边界。【工具】verify-translation-pairing 查成对完整性+节哈希+结构签名；--write <pair> 重录=可审的确认动作。【迁移】按需建；必照搬的是它自我声明的契约：\"绿灯≠语义正确\"——机械一致性归门，含义归评审。"
+    }
+  ],
+  "edges": [
+    {
+      "from": "note",
+      "to": "docsync",
+      "label": "决策成文",
+      "variant": "default"
+    },
+    {
+      "from": "docsync",
+      "to": "i18npair",
+      "label": "文档成对",
+      "variant": "default"
+    },
+    {
+      "from": "i18npair",
+      "to": "snapshots",
+      "label": "输出对齐",
+      "variant": "default"
+    },
+    {
+      "from": "snapshots",
+      "to": "upgrade",
+      "label": "版本治理",
+      "variant": "default"
+    },
+    {
+      "from": "note",
+      "to": "notegate",
+      "label": "格式校验",
+      "variant": "emphasis"
+    },
+    {
+      "from": "docsync",
+      "to": "pairgate",
+      "label": "双语同步",
+      "variant": "dashed"
+    },
+    {
+      "from": "i18npair",
+      "to": "pairgate",
+      "label": "重录 --write",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "violet",
+      "title": "为什么强制备选方案",
+      "items": [
+        "不记录\"它打败了谁\"的决策会招来反复翻案",
+        "被否方案保留到\"不再能防止合理错误\"为止",
+        "归档三元组永久冻结，不作现行权威"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "环节④迁移要点",
+      "items": [
+        "ADR 模板强制\"被否备选\"章节",
+        "PR 模板加文档同步自查项",
+        "破坏性变更必须附迁移说明"
+      ]
+    }
+  ]
+}
